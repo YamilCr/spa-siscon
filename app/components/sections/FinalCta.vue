@@ -14,7 +14,8 @@ import { siteSettings } from '~/data/site'
             Conversemos sobre una obra, mantenimiento o servicio industrial.
           </h2>
           <p class="mt-5 text-lg leading-8 text-white/68">
-            Prepararemos el flujo para CRM y CMS, pero la demo ya deja claro el camino comercial.
+            Nuestro equipo tecnico puede revisar el alcance, la ubicacion y la urgencia para
+            orientar el proximo paso comercial.
           </p>
           <div class="mt-8">
             <AppButton href="/contacto" variant="primary">Solicitar cotizacion</AppButton>
@@ -22,10 +23,10 @@ import { siteSettings } from '~/data/site'
           <p class="mt-6 max-w-2xl text-sm leading-6 text-white/58">
             Para enviar tu CV o presentarte para futuras busquedas, escribinos a
             <a
-              :href="`mailto:${siteSettings.careersEmail}`"
+              :href="`mailto:${siteSettings.contactEmail}`"
               class="font-semibold text-white underline decoration-signal-500/70 underline-offset-4 transition hover:text-signal-500"
             >
-              {{ siteSettings.careersEmail }}
+              {{ siteSettings.contactEmail }}
             </a>
           </p>
         </div>

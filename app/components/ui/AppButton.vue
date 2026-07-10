@@ -18,7 +18,7 @@ const classes = computed(() => {
 
   const variants = {
     primary:
-      'bg-signal-500 text-ink-950 hover:bg-signal-600 focus-visible:outline-signal-500',
+      'cta-focus-pulse bg-signal-500 text-white shadow-sm shadow-signal-500/25 hover:bg-signal-600 focus-visible:outline-signal-500',
     secondary:
       'border border-current bg-transparent text-current hover:bg-white/10 focus-visible:outline-current',
     ghost: 'px-0 text-current hover:text-signal-500 focus-visible:outline-current',

@@ -4,7 +4,7 @@
       <SectionHeader
         eyebrow="Alcance"
         title="Servicios pensados para intervenir sin perder de vista la continuidad operativa."
-        description="La pagina organiza la oferta tecnica para que un responsable de planta, mantenimiento u obra pueda identificar rapidamente capacidades, beneficios y tipo de respuesta."
+        description="Una lectura rapida de como abordamos cada requerimiento: contexto operativo, equipo de campo, gestion de avance y soporte tecnico."
       />
 
       <div class="grid gap-4 sm:grid-cols-2">
@@ -41,8 +41,8 @@ const highlights = [
   },
   {
     code: '04',
-    title: 'Escalabilidad',
-    description: 'Base preparada para presentar servicios editables desde CMS y medios optimizados.',
+    title: 'Soporte tecnico',
+    description: 'Provision, documentacion y acompanamiento para sostener trazabilidad desde el inicio hasta el cierre.',
   },
 ]
 </script>

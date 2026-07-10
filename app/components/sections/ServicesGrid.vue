@@ -12,7 +12,7 @@ defineProps<{
       <SectionHeader
         eyebrow="Obras y servicios"
         title="Capacidades integrales para instalaciones industriales."
-        description="Una oferta pensada para resolver necesidades tecnicas de planta, infraestructura, montaje y mantenimiento."
+        description="Siete lineas de servicio para resolver necesidades tecnicas de planta, infraestructura, montaje, medicion y control."
       />
 
       <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">

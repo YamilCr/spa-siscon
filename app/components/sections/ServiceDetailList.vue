@@ -12,7 +12,7 @@ defineProps<{
       <SectionHeader
         eyebrow="Detalle por categoria"
         title="Cada servicio combina alcance tecnico, beneficios y capacidades de ejecucion."
-        description="Este bloque esta preparado para migrar a Sanity como contenido editable por servicio."
+        description="El detalle ayuda a identificar rapidamente que incluye cada linea y que valor aporta a la operacion."
       />
 
       <div class="mt-12 space-y-6">

@@ -3,7 +3,8 @@ import { services } from '~/data/services'
 
 applyPageSeo({
   title: 'Obras y Servicios',
-  description: 'Servicios industriales: obra civil, piping, montaje, instrumentacion y mantenimiento.',
+  description:
+    'Obras, servicios y provision de equipos en electricidad, mecanica, civil, instrumentacion, automatizacion, telemetria y georradar para industria.',
   ogImage: {
     id: 'og-services',
     provider: 'local',
@@ -19,8 +20,8 @@ applyServiceSchema()
   <div>
     <PageVideoHero
       eyebrow="Obras y Servicios"
-      title="Oferta tecnica para plantas, infraestructura y procesos industriales."
-      description="Servicios integrales para obra civil, piping, montaje electromecanico, instrumentacion, automatizacion, mantenimiento e infraestructura energetica."
+      title="Servicios integrales para intervenir plantas, obras e infraestructura industrial."
+      description="Electricidad, soldadura, obras civiles, instrumentacion, control, telesupervision, provision de equipos y georradar para Oil & Gas, mineria y energia."
       :primary-cta="{ label: 'Solicitar cotizacion', href: '/contacto', variant: 'primary' }"
       :secondary-cta="{ label: 'Ver detalle tecnico', href: '#detalle-servicios', variant: 'secondary' }"
     />

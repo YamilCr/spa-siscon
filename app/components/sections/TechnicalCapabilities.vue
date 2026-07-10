@@ -4,8 +4,8 @@
       <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <SectionHeader
           eyebrow="Capacidades tecnicas"
-          title="Una oferta lista para presentarse como sistema editable, no como texto fijo."
-          description="La arquitectura permite convertir estas capacidades en contenido CMS, relacionarlas con servicios y conectarlas a proyectos."
+          title="Capacidades transversales para planificar, ejecutar y cerrar trabajos industriales."
+          description="La operacion combina relevamiento, planificacion, montaje, documentacion y soporte para sostener trazabilidad en cada servicio."
           theme="dark"
         />
 

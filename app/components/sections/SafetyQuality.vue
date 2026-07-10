@@ -12,7 +12,7 @@
       <SectionHeader
         eyebrow="Seguridad y calidad"
         title="Ejecucion pensada para ambientes donde la continuidad operativa importa."
-        description="La experiencia premium no solo muestra imagenes: tambien ordena los criterios tecnicos que reducen riesgo y dan confianza."
+        description="Criterios tecnicos y operativos para reducir riesgo, ordenar responsabilidades y dar previsibilidad a cada intervencion."
         theme="dark"
       />
 
