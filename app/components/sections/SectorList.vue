@@ -7,13 +7,13 @@ defineProps<{
 </script>
 
 <template>
-  <section id="sectores" class="bg-white py-20 md:py-28">
+  <section id="sectores" class="bg-white py-16 md:py-20">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
       <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <SectionHeader
           eyebrow="Sectores"
-          title="Una comunicacion preparada para distintos entornos industriales."
-          description="Los sectores ayudan a que cada decisor encuentre rapido el contexto donde la empresa puede aportar valor."
+          title="Experiencia para distintos entornos industriales."
+          description="Adaptamos la planificacion y ejecucion a las exigencias de cada operacion."
         />
 
         <div class="grid gap-4 sm:grid-cols-2">

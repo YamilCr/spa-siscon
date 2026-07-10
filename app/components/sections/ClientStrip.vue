@@ -10,8 +10,7 @@
             Empresas que confian en nuestra capacidad operativa.
           </h2>
           <p class="mt-4 text-sm leading-6 text-steel-700">
-            Una muestra de clientes y organizaciones vinculadas a obras, servicios y
-            operaciones industriales.
+            Experiencia junto a empresas y organizaciones industriales.
           </p>
         </div>
 
@@ -20,14 +19,16 @@
             <div
               v-for="(logo, index) in carouselLogos"
               :key="`${logo}-${index}`"
-              class="flex h-20 w-36 shrink-0 items-center justify-center rounded-md border border-steel-500/15 bg-white px-4 transition duration-300 hover:-translate-y-1 hover:border-signal-500/45 hover:shadow-lg hover:shadow-steel-800/10 sm:w-40"
+              class="card-lift-zone group h-25 w-36 shrink-0 sm:w-40"
             >
-              <img
-                :src="logo.src"
-                :alt="logo.alt"
-                class="max-h-10 max-w-28 object-contain opacity-75 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 sm:max-w-32"
-                loading="lazy"
-              />
+              <div class="card-lift-surface flex h-full w-full items-center justify-center rounded-md border border-steel-500/15 bg-white px-4 transition-[border-color,box-shadow,transform] duration-300 group-hover:border-signal-500/45 group-hover:shadow-lg group-hover:shadow-steel-800/10">
+                <img
+                  :src="logo.src"
+                  :alt="logo.alt"
+                  class="max-h-30 max-w-40 object-contain opacity-75 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0 sm:max-w-32"
+                  loading="lazy"
+                />
+              </div>
             </div>
           </div>
         </div>

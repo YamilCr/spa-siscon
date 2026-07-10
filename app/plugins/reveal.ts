@@ -19,15 +19,58 @@ const getRevealOptions = (value?: RevealBinding) => {
 
 export default defineNuxtPlugin((nuxtApp) => {
   let observer: IntersectionObserver | undefined
+  const pendingElements = new Set<HTMLElement>()
+  let checkScheduled = false
+  let listenersAttached = false
+
+  const detachCheckListeners = () => {
+    if (!listenersAttached || pendingElements.size > 0) {
+      return
+    }
+
+    window.removeEventListener('scroll', schedulePendingCheck)
+    window.removeEventListener('resize', schedulePendingCheck)
+    listenersAttached = false
+  }
+
+  const revealElement = (el: HTMLElement) => {
+    el.classList.add('is-revealed')
+    observer?.unobserve(el)
+    pendingElements.delete(el)
+    detachCheckListeners()
+  }
 
   const revealIfInViewport = (el: HTMLElement) => {
     const rect = el.getBoundingClientRect()
     const viewportHeight = window.innerHeight || document.documentElement.clientHeight
 
-    if (rect.top < viewportHeight * 0.92 && rect.bottom > 0) {
-      el.classList.add('is-revealed')
-      observer?.unobserve(el)
+    if (rect.top < viewportHeight * 0.92) {
+      revealElement(el)
     }
+  }
+
+  function schedulePendingCheck() {
+    if (checkScheduled) {
+      return
+    }
+
+    checkScheduled = true
+    window.requestAnimationFrame(() => {
+      checkScheduled = false
+      for (const el of pendingElements) {
+        revealIfInViewport(el)
+      }
+    })
+  }
+
+  const ensureCheckListeners = () => {
+    if (listenersAttached) {
+      return
+    }
+
+    window.addEventListener('scroll', schedulePendingCheck, { passive: true })
+    window.addEventListener('resize', schedulePendingCheck, { passive: true })
+    listenersAttached = true
   }
 
   const getObserver = () => {
@@ -38,12 +81,11 @@ export default defineNuxtPlugin((nuxtApp) => {
     observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) {
+          if (!entry.isIntersecting && entry.boundingClientRect.top >= 0) {
             continue
           }
 
-          entry.target.classList.add('is-revealed')
-          observer?.unobserve(entry.target)
+          revealElement(entry.target as HTMLElement)
         }
       },
       {
@@ -75,12 +117,16 @@ export default defineNuxtPlugin((nuxtApp) => {
         return
       }
 
+      pendingElements.add(el)
+      ensureCheckListeners()
       getObserver().observe(el)
       window.requestAnimationFrame(() => revealIfInViewport(el))
       window.setTimeout(() => revealIfInViewport(el), 350)
     },
     beforeUnmount(el) {
       observer?.unobserve(el)
+      pendingElements.delete(el)
+      detachCheckListeners()
     },
   })
 })

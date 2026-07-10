@@ -132,7 +132,7 @@ onMounted(() => {
           :to="item.href"
           :aria-current="isNavItemActive(item) ? 'page' : undefined"
           :class="[
-            'relative px-1 font-semibold transition-[color,transform,padding] duration-300 after:absolute after:inset-x-1 after:-bottom-1 after:h-0.5 after:origin-left after:bg-signal-500 after:transition-transform after:duration-300 hover:-translate-y-0.5 hover:after:scale-x-100',
+            'group relative px-1 font-semibold transition-[color,padding] duration-300 after:absolute after:inset-x-1 after:-bottom-1 after:h-0.5 after:origin-left after:bg-signal-500 after:transition-transform after:duration-300 hover:after:scale-x-100',
             isSolidHeader ? 'py-1.5 text-[0.82rem] hover:text-ink-950' : 'py-2 text-sm hover:text-white',
             isNavItemActive(item)
               ? isSolidHeader
@@ -143,7 +143,9 @@ onMounted(() => {
                 : 'text-white/72 after:scale-x-0',
           ]"
         >
-          {{ item.label }}
+          <span class="inline-block transition-transform duration-300 group-hover:-translate-y-0.5">
+            {{ item.label }}
+          </span>
         </NuxtLink>
       </nav>
 
@@ -255,12 +257,14 @@ onMounted(() => {
       >
         <nav class="flex flex-1 flex-col gap-2" aria-label="Navegacion mobile">
           <button
-            class="mb-2 flex items-center justify-between border-b border-white/10 py-4 text-left text-lg font-semibold text-white transition hover:translate-x-1 hover:text-signal-500"
+            class="group mb-2 border-b border-white/10 py-4 text-left text-lg font-semibold text-white transition-colors duration-200 hover:text-signal-500"
             type="button"
             @click="openSearch"
           >
-            <span>Buscar</span>
-            <span aria-hidden="true">⌕</span>
+            <span class="flex w-full items-center justify-between transition-transform duration-300 group-hover:translate-x-1">
+              <span>Buscar</span>
+              <span aria-hidden="true">⌕</span>
+            </span>
           </button>
           <NuxtLink
             v-for="item in primaryNavigation"
@@ -268,14 +272,16 @@ onMounted(() => {
             :to="item.href"
             :aria-current="isNavItemActive(item) ? 'page' : undefined"
             :class="[
-              'border-b px-3 py-4 text-lg font-semibold transition hover:translate-x-1 hover:text-signal-500',
+              'group border-b px-3 py-4 text-lg font-semibold transition-colors duration-200 hover:text-signal-500',
               isNavItemActive(item)
                 ? 'border-signal-500/60 bg-white/5 text-signal-500'
                 : 'border-white/10 text-white',
             ]"
             @click="closeMenu"
           >
-            {{ item.label }}
+            <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">
+              {{ item.label }}
+            </span>
           </NuxtLink>
           <NuxtLink
             v-for="item in utilityNavigation"
@@ -283,14 +289,16 @@ onMounted(() => {
             :to="item.href"
             :aria-current="isNavItemActive(item) ? 'page' : undefined"
             :class="[
-              'border-b px-3 py-4 text-lg font-semibold transition hover:translate-x-1 hover:text-signal-500',
+              'group border-b px-3 py-4 text-lg font-semibold transition-colors duration-200 hover:text-signal-500',
               isNavItemActive(item)
                 ? 'border-signal-500/60 bg-white/5 text-signal-500'
                 : 'border-white/10 text-white',
             ]"
             @click="closeMenu"
           >
-            {{ item.label }}
+            <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">
+              {{ item.label }}
+            </span>
           </NuxtLink>
         </nav>
 

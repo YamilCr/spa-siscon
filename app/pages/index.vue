@@ -24,7 +24,7 @@ const hero = {
   eyebrow: 'Siscon Industry / Obras y servicios',
   title: 'Ingenieria, obras y servicios para la industria.',
   subtitle:
-    'Ejecutamos obras, servicios y provision de equipos en electricidad, mecanica, civil, instrumentacion, automatizacion y telemetria para Oil & Gas, mineria y energia.',
+    'Ejecutamos obras y servicios en electricidad, mecanica, civil, instrumentacion y automatizacion para Oil & Gas, mineria y energia.',
   primaryCta: {
     label: 'Solicitar cotizacion',
     href: '/contacto',
@@ -47,14 +47,13 @@ const hero = {
 <template>
   <div>
     <HeroIndustrial :hero="hero" />
-    <ValuePillars />
-    <ServicesGrid :services="services" />
-    <CapabilitiesBand />
-    <FeaturedProjects :projects="projects" />
-    <ProcessSteps />
-    <SafetyQuality />
-    <SectorList :sectors="sectors" />
     <ClientStrip />
+    <ValuePillars />
+    <ServicesGrid :services="services" compact />
+    <FeaturedProjects :projects="projects" compact />
+    <SafetyQuality />
+    <ProcessSteps />
+    <SectorList :sectors="sectors" />
     <FinalCta />
   </div>
 </template>

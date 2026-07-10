@@ -64,6 +64,16 @@ body {
   will-change: auto;
 }
 
+.card-lift-zone {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift-zone:hover > .card-lift-surface {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
 .hero-media {
   transform: scale(1.035);
   animation: hero-media-settle 1400ms cubic-bezier(0.2, 0.8, 0.2, 1) 140ms both;
@@ -240,6 +250,10 @@ body {
 
   .reveal-item {
     opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .card-lift-surface {
     transform: none !important;
   }
 

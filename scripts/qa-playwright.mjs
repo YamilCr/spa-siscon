@@ -81,6 +81,8 @@ const gotoWithRetry = async (page, url) => {
 
 const exerciseLazyMedia = async (page) => {
   await page.evaluate(async () => {
+    const previousScrollBehavior = document.documentElement.style.scrollBehavior
+    document.documentElement.style.scrollBehavior = 'auto'
     const step = Math.max(window.innerHeight * 0.75, 320)
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight
 
@@ -92,6 +94,7 @@ const exerciseLazyMedia = async (page) => {
     window.scrollTo(0, maxScroll)
     await new Promise((resolve) => window.setTimeout(resolve, 250))
     window.scrollTo(0, 0)
+    document.documentElement.style.scrollBehavior = previousScrollBehavior
   })
   await page.waitForTimeout(500)
 }

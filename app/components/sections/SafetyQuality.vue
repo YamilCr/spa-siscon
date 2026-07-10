@@ -35,6 +35,6 @@ const checks = [
   'Planificacion de tareas considerando permisos, interferencias y condiciones de planta.',
   'Coordinacion de equipos tecnicos para minimizar impactos sobre la operacion.',
   'Documentacion y trazabilidad para facilitar seguimiento, cierre y mantenimiento.',
-  'Criterios de seguridad integrados al relato comercial y a la ejecucion del servicio.',
+  'Criterios de seguridad integrados desde la planificacion hasta el cierre.',
 ]
 </script>
