@@ -35,7 +35,7 @@ const hero = {
     href: '/obras-y-servicios',
     variant: 'secondary' as const,
   },
-  media: mediaAssets.heroVideo,
+  media: mediaAssets.heroVideo2,
   stats: [
     { value: '2001', label: 'Trayectoria industrial' },
     { value: '+7', label: 'Lineas de servicio' },
